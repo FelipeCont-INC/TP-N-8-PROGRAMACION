@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixture - Grilla de Competencia</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Gestión de Torneos Deportivos</h1>
+        <p>Cronograma General de Encuentros</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="alta-fixture.html">Administración</a></li>
+            <li><a href="ver-fixture.html">Ver Fixture</a></li>
+        </ul>
+    </nav>
+
+    <main class="contenedor-vista">
+        
+        <section class="tabla-fixture">
+            <h2>Agenda de Partidos</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Horario</th>
+                        <th>Rival Local</th>
+                        <th>Rival Visitante</th>
+                        <th>Sede / Cancha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>25/06/2026</td>
+                        <td>14:00</td>
+                        <td>Equipo A</td>
+                        <td>Equipo B</td>
+                        <td>Estadio Principal</td>
+                    </tr>
+                    <tr>
+                        <td>26/06/2026</td>
+                        <td>16:30</td>
+                        <td>Equipo C</td>
+                        <td>Equipo D</td>
+                        <td>Complejo Alvear - Cancha 2</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <aside>
+            <h3>Información de Soporte</h3>
+            <h4>Reglamento Rápido</h4>
+            <p>Los equipos deben presentarse 30 minutos antes del horario fijado. Tolerancia máxima de espera: 15 minutos bajo penalización de W.O.</p>
+            <h4>Avisos Institucionales</h4>
+            <p>Se recuerda el uso obligatorio de indumentaria reglamentaria y protectores correspondientes a la disciplina.</p>
+        </aside>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Laboratorio de Programación - 6° G</p>
+    </footer>
+
+    <script>
+        const partidos = JSON.parse(localStorage.getItem('partidos')) || [];
+        const tbody = document.querySelector('tbody');
+        
+        partidos.forEach(p => {
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+                <td>${p.fecha.split('-').reverse().join('/')}</td>
+                <td>${p.hora}</td>
+                <td>${p.local}</td>
+                <td>${p.visitante}</td>
+                <td>${p.sede}</td>
+            `;
+            tbody.appendChild(fila);
+        });
+    </script>
+
+</body>
+</html>

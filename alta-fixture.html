@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración - Registrar Encuentro</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Gestión de Torneos Deportivos</h1>
+        <p>Panel de Carga Administrativa</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="alta-fixture.html">Administración</a></li>
+            <li><a href="ver-fixture.html">Ver Fixture</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Alta de Nuevos Partidos</h2>
+            <form action="ver-fixture.html" method="GET">
+                
+                <div class="form-group">
+                    <label for="rival-local">Equipo Local:</label>
+                    <select id="rival-local" name="rival-local" required>
+                        <option value="">Seleccione un equipo...</option>
+                        <option value="Equipo A">Equipo A</option>
+                        <option value="Equipo B">Equipo B</option>
+                        <option value="Equipo C">Equipo C</option>
+                        <option value="Equipo D">Equipo D</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="rival-visitante">Equipo Visitante:</label>
+                    <select id="rival-visitante" name="rival-visitante" required>
+                        <option value="">Seleccione un equipo...</option>
+                        <option value="Equipo A">Equipo A</option>
+                        <option value="Equipo B">Equipo B</option>
+                        <option value="Equipo C">Equipo C</option>
+                        <option value="Equipo D">Equipo D</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha-partido">Fecha del Encuentro:</label>
+                    <input type="date" id="fecha-partido" name="fecha-partido" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hora-partido">Hora del Encuentro:</label>
+                    <input type="time" id="hora-partido" name="hora-partido" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sede-partido">Sede / Cancha:</label>
+                    <input type="text" id="sede-partido" name="sede-partido" placeholder="Ej: Estadio Único" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Instancia del Torneo:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="fase-grupos" name="instancia" value="grupos" checked required>
+                        <label for="fase-grupos">Fase de Grupos</label>
+                        
+                        <input type="radio" id="fase-cuartos" name="instancia" value="cuartos">
+                        <label for="fase-cuartos">Cuartos de Final</label>
+                        
+                        <input type="radio" id="fase-semifinal" name="instancia" value="semifinal">
+                        <label for="fase-semifinal">Semifinal</label>
+                        
+                        <input type="radio" id="fase-final" name="instancia" value="final">
+                        <label for="fase-final">Final</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="REGISTRAR ENCUENTRO">
+                    <input type="reset" value="RESTABLECER FORMULARIO">
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Laboratorio de Programación - 6° G</p>
+    </footer>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function() {
+            const partido = {
+                fecha: document.getElementById('fecha-partido').value,
+                hora: document.getElementById('hora-partido').value,
+                local: document.getElementById('rival-local').value,
+                visitante: document.getElementById('rival-visitante').value,
+                sede: document.getElementById('sede-partido').value
+            };
+            
+            let partidos = JSON.parse(localStorage.getItem('partidos')) || [];
+            partidos.push(partido);
+            localStorage.setItem('partidos', JSON.stringify(partidos));
+        });
+    </script>
+
+</body>
+</html>
